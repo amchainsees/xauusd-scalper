@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>XAUUSD Scalper</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#172235;--line:#263449;--muted:#91a0b7;--text:#f4f7fb;--gold:#e7b95b;--green:#32c58a;--red:#f06b75;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d2b42 0%,var(--bg) 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 16px}.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--gold)}.pill{font-size:11px;border:1px solid #6b5528;color:#f1ce7c;background:#2b2415;padding:6px 9px;border-radius:20px}
+h1{font-size:27px;margin:12px 0 4px}p.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.card{background:linear-gradient(145deg,#141f30,#101725);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}.price{font-size:30px;font-weight:750;letter-spacing:-.04em;margin:8px 0}.gold{color:var(--gold)}.status{display:inline-flex;align-items:center;gap:7px;color:#ffd98b;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#e5ad45;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#0d1522;border:1px solid #223149;border-radius:13px;padding:12px}.metric b{display:block;font-size:19px;margin-top:5px}
+button,select,input{font:inherit}button{border:0;border-radius:12px;padding:13px 15px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#17130a}.secondary{background:#24334a;color:#e8eef8;border:1px solid #344760}.danger{background:#40212a;color:#ffb6bc;border:1px solid #71333e}.full{width:100%}button:disabled{opacity:.45;cursor:not-allowed}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}select,input{width:100%;padding:12px;background:#0b1320;border:1px solid #34445c;border-radius:10px;color:var(--text)}
+.notice{border-left:3px solid var(--gold);background:#282315;padding:12px;border-radius:8px;color:#f2dda8;font-size:12px;line-height:1.5}
+.trade{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #253247}.trade:last-child{border:0}.tag{font-size:11px;padding:4px 7px;border-radius:6px;background:#26344a}.buy{color:var(--green)}.sell{color:var(--red)}
+footer{text-align:center;color:#728198;font-size:11px;padding:16px 5px}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">AU<span>•</span>SCALPER</div><div class="pill">DEMO BUILD</div></header>
+<h1>XAUUSD Scalper</h1><p class="sub">Mobile trading dashboard · iPhone edition</p>
+<section class="card">
+ <div class="row"><div><div class="muted small">BROKER CONNECTION</div><div style="font-weight:700;margin-top:5px">Vantage MT5</div></div><div class="status"><i class="dot"></i><span id="conn">NOT CONNECTED</span></div></div>
+ <div class="notice" style="margin-top:14px">This dashboard is not connected to a broker yet. It does not receive live prices or place orders. Do not treat the sample data as market signals.</div>
+</section>
+<section class="card">
+ <div class="row"><div class="muted small">MARKET</div><span class="tag">GOLD · XAUUSD</span></div>
+ <div class="price">— <span class="muted" style="font-size:13px">Awaiting live feed</span></div>
+ <div class="grid">
+  <div class="metric"><span class="muted small">Trading mode</span><b>Demo only</b></div>
+  <div class="metric"><span class="muted small">Risk per trade</span><b>1.0%</b></div>
+  <div class="metric"><span class="muted small">Timeframes</span><b>M1 / M5</b></div>
+  <div class="metric"><span class="muted small">Execution</span><b>Automatic*</b></div>
+ </div>
+</section>
+<section class="card">
+ <div class="row"><h3 style="margin:0">Bot controls</h3><span class="tag">LOCKED</span></div>
+ <label for="symbol">Broker symbol</label><input id="symbol" value="XAUUSD" disabled>
+ <label for="risk">Risk per trade</label><input id="risk" value="1%" disabled>
+ <label for="tf">Strategy timeframe</label><select id="tf" disabled><option>M1 + M5 confirmation</option></select>
+ <button class="primary full" disabled style="margin-top:14px">START AUTO TRADING</button>
+ <p class="muted small" style="margin-bottom:0">*Automatic execution will be enabled only after a secure MT5 execution service is connected and tested.</p>
+</section>
+<section class="card">
+ <div class="row"><h3 style="margin:0">Strategy checklist</h3><span class="tag">PLANNED</span></div>
+ <div class="trade"><span>Trend filter · EMA 50/200</span><span class="muted">Pending</span></div>
+ <div class="trade"><span>Liquidity sweep detection</span><span class="muted">Pending</span></div>
+ <div class="trade"><span>BOS / MSS confirmation</span><span class="muted">Pending</span></div>
+ <div class="trade"><span>FVG entry validation</span><span class="muted">Pending</span></div>
+ <div class="trade"><span>ATR stop-loss / take-profit</span><span class="muted">Pending</span></div>
+ <div class="trade"><span>Spread and daily-loss limits</span><span class="muted">Pending</span></div>
+</section>
+<section class="card">
+ <h3 style="margin:0 0 10px">Trade history</h3><div class="muted small">No trades yet. Broker history will appear here after the execution service is connected.</div>
+</section>
+<footer>Prototype only · No live market feed · No broker orders · Trading involves risk</footer>
+</main></body></html>

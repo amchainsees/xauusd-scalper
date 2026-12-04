@@ -1,0 +1,10 @@
+{
+  "name": "XAUUSD Scalper Demo",
+  "short_name": "AU Scalper",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "description": "XAUUSD MT5 demo trading dashboard prototype",
+  "icons": []
+}
